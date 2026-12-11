@@ -79,7 +79,7 @@ function headerMenuAdmin_dashboard(): void
             }
 
             $editLink = '?_pluginAction=headerMenuAdmin_editRule&index=' . $index;
-            $deleteLink = '?_pluginAction=headerMenuAdmin_deleteRule&index=' . $index . '&_csrf=' . ($_SESSION['_csrf']??'');
+            $deleteLink = '?_pluginAction=headerMenuAdmin_deleteRule&index=' . $index;   // posts with the CSRF token (data-method)
 
             $content .= '<tr>';
             $content .= '<td>' . $status . '</td>';
@@ -91,7 +91,7 @@ function headerMenuAdmin_dashboard(): void
             $content .= '<a href="' . $editLink . '" class="btn btn-default btn-sm">' . t('Edit') . '</a> ';
 
             // Delete Button
-            $content .= '<a href="' . $deleteLink . '" class="btn btn-danger btn-sm" onclick="return confirm(\'' . t('Are you sure you want to delete this link?') . '\')">' . t('Delete') . '</a>';
+            $content .= '<a href="' . $deleteLink . '" data-method="post" data-confirm="' . htmlencode(t('Are you sure you want to delete this link?')) . '" class="btn btn-danger btn-sm">' . t('Delete') . '</a>';
             
             $content .= '</td>';
             $content .= '</tr>';
