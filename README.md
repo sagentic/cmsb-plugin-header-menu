@@ -18,7 +18,7 @@ Customize the CMS Builder admin header menu (My Account, Logoff, Help, License, 
 
 ## Requirements
 
-- CMS Builder v3.65 or higher
+- CMS Builder 3.84 or higher (CMS Builder 4.0 supported)
 - PHP 8.0 or higher
 
 ## Installation
